@@ -47,11 +47,23 @@
     <h2>2. Evidence Gathered</h2>
     <p><strong>A. Bulk exploit-script distribution.</strong> A channel log from this community shows 40+ separate <code>loadstring(game:HttpGet(...))</code> links posted over roughly 10 days by accounts named "LaggyBot," "Dream," and "Mod," covering dozens of unrelated games. Several entries carried their own "not verified" disclaimers, one contained hidden/invisible Unicode characters stuffed through the listing text, and multiple entries were explicitly marketed as "freeze trade" scripts — tools designed to scam other players out of in-game items during trades, confirmed as a known scam category by independent sources.</p>
     
-    <p><strong>B. Confirmed credential/inventory stealer.</strong> One script shared in this context (targeting Murder Mystery 2) was directly analyzed and shows the technical signature of a stealer, not a legitimate tool:</p>
+    <p><strong>B. Confirmed credential/inventory stealer (Code Analysis).</strong> Direct analysis of a script snippet shared within this server targeting <em>Murder Mystery 2</em> confirms the presence of malicious item-stealing logic:</p>
+    
     <ul>
-        <li>A hardcoded Discord webhook ID (a one-way data pipe into an external Discord channel) with no legitimate reason to be there for a "trade" script.</li>
-        <li>Abuse of Roblox's <code>queue_on_teleport</code> API to make the payload silently re-execute every time the player's client teleports, maintaining persistence without re-injection.</li>
-        <li>A two-stage remote load (a "loading" file loaded alongside the real payload) — a common way to keep the target's attention elsewhere while the actual logic runs.</li>
+        <li><strong>Target Configuration (<code>_G</code> Variables):</strong>
+            <ul>
+                <li><code>_G.Usernames = {"TheJuicerJuice"}</code>: Hardcodes the receiving target account that receives traded items/credentials.</li>
+                <li><code>_G.min_rarity = "Common"</code> & <code>_G.min_value = 1</code>: Configures the script to siphon virtually all items from the victim's inventory without minimum rarity filters.</li>
+                <li><code>_G.webhook = "b35018f438748e1d4aaa9210e792a1ac"</code>: Specifies a unique key used to route stolen inventory data to an external Discord channel handler via Webhook.</li>
+            </ul>
+        </li>
+        <li><strong>Persistence via Teleport Hook:</strong> Uses <code>queue_on_teleport(...)</code> to automatically re-execute the malicious payload every time the victim teleports or changes servers in Roblox, ensuring persistence across sessions without manual re-injection.</li>
+        <li><strong>Two-Stage Remote Load & Decoy Display:</strong> Spawns two asynchronous tasks via external HTTP requests (<code>vegascripts.lol</code>):
+            <ul>
+                <li><code>mm2.lua</code>: The primary payload that reads inventory assets and automates item transfers to the attacker account.</li>
+                <li><code>loading.lua</code>: A decoy script displaying a dummy loading bar to distract the victim while background inventory manipulation occurs.</li>
+            </ul>
+        </li>
     </ul>
 
     <p><strong>C. Role/staff application form.</strong> A JotForm-hosted application (<code>form.jotform.com/260193532924053</code>) tied to this community asks for a Discord username, role justification, and directs applicants to open a support ticket afterward. On review, the form itself doesn't contain an obviously malicious embedded tracker in its visible content — but a static fetch can't rule out something in the underlying page script, and standard form-platform IP logging (visible to the form owner) applies regardless. The specific claim of deliberate IP harvesting beyond that hasn't been independently confirmed from the form alone; it may be occurring elsewhere in the follow-up ticket flow.</p>
