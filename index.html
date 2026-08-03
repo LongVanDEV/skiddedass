@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Report: "tubers93 hub" Discord Server</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-heading: #ffffff;
+            --text-muted: #8b949e;
+            --accent-color: #58a6ff;
+            --code-bg: #1f242c;
+            --warning-bg: #271c19;
+            --warning-border: #84390b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 32px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--text-heading);
+            font-size: 1.85rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: var(--text-heading);
+            font-size: 1.35rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-top: 32px;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.88em;
+            color: #f0f6fc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--code-bg);
+            color: var(--text-heading);
+        }
+
+        .notice-box {
+            background-color: var(--code-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .img-container {
+            margin: 18px 0;
+            text-align: center;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .img-caption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        video {
+            max-width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 32px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Incident Report: "tubers93 hub" Discord Server</h1>
+
+    <div class="notice-box">
+        <strong>Purpose of this document:</strong> A factual, evidence-based summary for reporting to Discord Trust & Safety and/or warning others — not a public callout post. Framed this way so it's actually useful for enforcement, rather than reading as an unverified personal attack.
+    </div>
+
+    <h2>1. Server Identification (Public Info Only)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Server Name</strong></td>
+                <td>tubers93 hub</td>
+            </tr>
+            <tr>
+                <td><strong>Invite</strong></td>
+                <td><code>discord.gg/94CRECcZE</code> &rarr; resolves to <code>discord.com/invite/94CRECcZE</code></td>
+            </tr>
+            <tr>
+                <td><strong>Self-Description</strong></td>
+                <td>"Its about any roblox scripts, bypass key, trading and much more!"</td>
+            </tr>
+            <tr>
+                <td><strong>Member Count</strong></td>
+                <td>157 (at time of check)</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>This is a small, self-described Roblox script-sharing/trading server — consistent with the channel logs reviewed.</p>
+
+    <h2>2. Evidence Gathered</h2>
+    <p><strong>A. Bulk exploit-script distribution.</strong> A channel log from this community shows 40+ separate <code>loadstring(game:HttpGet(...))</code> links posted over roughly 10 days by accounts named "LaggyBot," "Dream," and "Mod," covering dozens of unrelated games. Several entries carried their own "not verified" disclaimers, one contained hidden/invisible Unicode characters stuffed through the listing text, and multiple entries were explicitly marketed as "freeze trade" scripts — tools designed to scam other players out of in-game items during trades, confirmed as a known scam category by independent sources.</p>
+    
+    <p><strong>B. Confirmed credential/inventory stealer.</strong> One script shared in this context (targeting Murder Mystery 2) was directly analyzed and shows the technical signature of a stealer, not a legitimate tool:</p>
+    <ul>
+        <li>A hardcoded Discord webhook ID (a one-way data pipe into an external Discord channel) with no legitimate reason to be there for a "trade" script.</li>
+        <li>Abuse of Roblox's <code>queue_on_teleport</code> API to make the payload silently re-execute every time the player's client teleports, maintaining persistence without re-injection.</li>
+        <li>A two-stage remote load (a "loading" file loaded alongside the real payload) — a common way to keep the target's attention elsewhere while the actual logic runs.</li>
+    </ul>
+
+    <p><strong>C. Role/staff application form.</strong> A JotForm-hosted application (<code>form.jotform.com/260193532924053</code>) tied to this community asks for a Discord username, role justification, and directs applicants to open a support ticket afterward. On review, the form itself doesn't contain an obviously malicious embedded tracker in its visible content — but a static fetch can't rule out something in the underlying page script, and standard form-platform IP logging (visible to the form owner) applies regardless. The specific claim of deliberate IP harvesting beyond that hasn't been independently confirmed from the form alone; it may be occurring elsewhere in the follow-up ticket flow.</p>
+
+    <h2>3. Scope and Limits of This Report</h2>
+    <p>This report sticks to <strong>documented technical behavior</strong> — scripts shared, what that code does, and public server metadata. It does not identify or make claims about the real-world identity of anyone behind these accounts, since that isn't something that can be verified externally. If you file a report, keeping it factual and evidence-based (screenshots, message links, the script content itself) will hold up far better than personal allegations — Discord's Trust & Safety review works off documented ToS violations, not accusations.</p>
+
+    <h2>4. Screenshot Evidence: Moderation Response After Script Flagging</h2>
+    <p>Timestamps below are as shown in the screenshots (7/31/2026, server-local time).</p>
+
+    <p><strong>5:50–5:52 AM</strong> — In chat, <code>kortezluv7.62</code> calls the script out directly: <em>"its a shitty ass stealer"</em> and <em>"this server is skidded asf"</em> (skidded = stolen/rebranded code). Another member (<code>BENTUKITTEN</code>, username partially obscured by a decorative font) responds <em>"i just checked"</em> / <em>"and its sad"</em> — corroborating the same read on the script.</p>
+    <div class="img-container">
+        <img src="01_stealer_called_out.png" alt="Script called out as a stealer">
+        <div class="img-caption">Figure 1: Script called out as a stealer in public chat.</div>
+    </div>
+
+    <p><strong>5:53–5:54 AM</strong> — One to two minutes later, <code>Mod</code> (via the <code>Koya</code> bot) times out a second user, <code>MasonOfficixl</code>, for 2 hours, reason: <em>"spam and staff disrespect"</em>, then issues a warning, reason: <em>"spamming"</em>.</p>
+    <div class="img-container">
+        <img src="02_mason_timeout_warn.png" alt="MasonOfficixl timed out and warned">
+        <div class="img-caption">Figure 2: MasonOfficixl timed out and warned by moderation bot.</div>
+    </div>
+
+    <p><strong>5:54–5:56 AM</strong> — <code>MasonOfficixl</code> is warned again for <em>"staff disrespect"</em>. <code>kortezluv7.62</code> — the user who called out the stealer script two minutes earlier — is timed out for 1 day, reason: <em>"spamming pings"</em>, then warned, same reason.</p>
+    <div class="img-container">
+        <img src="03_kortezluv_timeout_warn.png" alt="kortezluv7.62 timed out and warned">
+        <div class="img-caption">Figure 3: kortezluv7.62 timed out and warned.</div>
+    </div>
+
+    <p><strong>7:33 AM</strong> — About 90 minutes later, <code>LaggyBot</code> bans <code>kortezluv7.62</code> outright.</p>
+    <div class="img-container">
+        <img src="04_kortezluv_banned.png" alt="kortezluv7.62 banned">
+        <div class="img-caption">Figure 4: kortezluv7.62 banned from the server.</div>
+    </div>
+
+    <p><strong>How to read this fairly:</strong> The moderation reasons given are generic ones ("spam," "staff disrespect," "spamming pings") rather than anything referencing the stealer callout directly, and full channel context is not visible — there may be messages between these that genuinely were spam or ping abuse. What <em>is</em> notable, and worth including as-is in a report, is the tight timing: the two people who flagged the script were both moderated within 1–4 minutes of doing so, and the one who was most direct about it (<code>kortezluv7.62</code>) was banned within the same conversation window. That correlation is suggestive of retaliation rather than proof of it — present it that way rather than as a settled conclusion, since Discord's own review process will weigh it more credibly if it isn't overstated.</p>
+
+    <h2>5. Second Site: script-database.netlify.app</h2>
+    <p>This site, also tied to server staff per the reporter, presents as a Roblox script listing but its entire visible content is a prompt: <strong>"Input discord username and allow location for custom ui (IMPORTANT)"</strong>, with a Discord username field and an "Enter" button — followed by "no scripts available at the time" once submitted.</p>
+
+    <p>There is no legitimate reason a static script-listing page needs a visitor's precise device location, and pairing that with a self-entered Discord username is a materially more invasive combination than ordinary IP logging. The page appears to exist to collect that pairing rather than to actually serve scripts.</p>
+
+    <p><strong>Screen recording demonstration (~107 seconds):</strong> shows the site being used directly — the Discord username field being filled in, the browser's location-permission prompt appearing, and a subsequent network request tied to Discord failing with an error. Per the reporter, that request errors out because they had already removed the Discord-side endpoint (e.g., a webhook) it was trying to reach before recording — not because the site doesn't attempt to send the data. While that specific backend explanation cannot be independently verified, it is attributed accurately as the reporter's account, and is consistent with the recording: the site attempting to relay the submitted username/location data to Discord, and only failing at the delivery step.</p>
+
+    <div class="img-container">
+        <video controls>
+            <source src="05_script-database_site_demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="img-caption">Video 1: Demonstration of script-database.netlify.app location prompt and network request behavior.</div>
+    </div>
+
+    <h2>6. Recommended Next Steps</h2>
+    <ul>
+        <li><strong>Report to Discord directly:</strong> <a href="https://dis.gd/report" target="_blank" rel="noopener">dis.gd/report</a> — select categories: <em>malware/harmful links</em>, and <em>non-consensual data collection</em>. Attach message screenshots/links as evidence; specific evidence speeds up review far more than a general complaint.</li>
+        <li><strong>Preserve evidence before reporting:</strong> Screenshot the script-sharing messages and the application flow now, since channels/messages can be deleted.</li>
+        <li><strong>Warn community members:</strong> Inform members who might get pointed toward this server or its scripts.</li>
+        <li><strong>Do not engage directly:</strong> Official reporting channels are safer and more effective than direct confrontation, which can escalate into harassment.</li>
+        <li><strong>Remediation:</strong> If any of the shared scripts were run on a device you use, rotate your Roblox password/session, rotate Discord tokens, and run a malware scan immediately.</li>
+    </ul>
+</div>
+
+</body>
+</html>
